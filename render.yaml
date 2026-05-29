@@ -1,0 +1,28 @@
+# Render Blueprint — deploy backend + PostgreSQL from GitHub
+# Docs: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: operations-hub-db
+    plan: free
+    databaseName: operations_hub
+    user: operations
+
+services:
+  - type: web
+    name: operations-hub-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: operations-hub-db
+          property: connectionString
