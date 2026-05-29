@@ -6,6 +6,7 @@ import com.eric.operationshub.service.OrderService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,11 +42,13 @@ public class OrderController {
     }
 
     @PostMapping("/{id}/approve")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public OrderResponse approve(@PathVariable Long id) {
         return orderService.approve(id);
     }
 
     @PostMapping("/{id}/fulfill")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public OrderResponse fulfill(@PathVariable Long id) {
         return orderService.fulfill(id);
     }

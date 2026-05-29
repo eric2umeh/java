@@ -4,6 +4,7 @@ import type {
   DashboardSummary,
   Order,
   Product,
+  Role,
   Supplier,
 } from './types';
 
@@ -24,6 +25,21 @@ export function setAuthToken(token: string | null) {
 
 export async function login(email: string, password: string): Promise<AuthResponse> {
   const { data } = await api.post<AuthResponse>('/api/auth/login', { email, password });
+  return data;
+}
+
+export async function register(
+  fullName: string,
+  email: string,
+  password: string,
+  role: Role,
+): Promise<AuthResponse> {
+  const { data } = await api.post<AuthResponse>('/api/auth/register', {
+    fullName,
+    email,
+    password,
+    role,
+  });
   return data;
 }
 

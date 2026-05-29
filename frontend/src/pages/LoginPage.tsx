@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export function LoginPage() {
   const { user, login } = useAuth();
-  const [email, setEmail] = useState('manager@operationshub.com');
-  const [password, setPassword] = useState('Password123!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -41,6 +41,7 @@ export function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             type="password"
+            minLength={6}
             required
           />
         </label>
@@ -48,14 +49,9 @@ export function LoginPage() {
         <button type="submit" disabled={loading}>
           {loading ? 'Signing in...' : 'Sign in'}
         </button>
-        <div className="demo-users">
-          <p>Demo users (password: Password123!)</p>
-          <ul>
-            <li>admin@operationshub.com</li>
-            <li>manager@operationshub.com</li>
-            <li>staff@operationshub.com</li>
-          </ul>
-        </div>
+        <p className="auth-switch">
+          No account? <Link to="/register">Create one</Link>
+        </p>
       </form>
     </div>
   );
